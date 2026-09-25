@@ -216,6 +216,14 @@ const posts = allPosts.sort((a, b) => new Date(b.data.date).getTime() - new Date
       </div>
     </div>
 
+    <!-- VIRAL SHARE BUTTON -->
+    <div style="margin-top:16px;">
+      <button id="copySummaryBtn" onclick="copyMortgageSummary()" style="width:100%;padding:10px 14px;background:var(--bluel);border:1px solid rgba(31,75,153,0.2);border-radius:8px;font-size:13px;font-weight:600;color:var(--blue);cursor:pointer;display:flex;align-items:center;justify-content:center;gap:8px;transition:all 0.15s ease;">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="width:16px;height:16px;"><path stroke-linecap="round" stroke-linejoin="round" d="M8 16H6a2 2 0 01-2-2V6a2 2 0 012-2h8a2 2 0 012 2v2m-6 12h8a2 2 0 002-2v-8a2 2 0 00-2-2h-8a2 2 0 00-2 2v8a2 2 0 002 2z"/></svg>
+        <span>Copy Monthly Payment Breakdown</span>
+      </button>
+    </div>
+
     <!-- COLLAPSIBLE ANALYSIS CARDS -->
     <div style="margin-top:20px;">
       <div class="brow-section-label" style="margin-bottom:12px;">Scenario Analysis</div>
@@ -616,6 +624,40 @@ const posts = allPosts.sort((a, b) => new Date(b.data.date).getTime() - new Date
 
   // Run initial calculation
   calculate();
+
+  function copyMortgageSummary() {
+    const total = document.getElementById('result-total-payment')?.textContent || '';
+    const summary = document.getElementById('result-loan-summary')?.textContent || '';
+    const pi = document.getElementById('breakdown-pi')?.textContent || '';
+    const tax = document.getElementById('breakdown-tax')?.textContent || '';
+    const ins = document.getElementById('breakdown-ins')?.textContent || '';
+    const hoa = document.getElementById('breakdown-hoa')?.textContent || '$0.00';
+    const pmiEl = document.getElementById('breakdown-row-pmi');
+    const pmi = (pmiEl && pmiEl.style.display !== 'none') ? document.getElementById('breakdown-pmi')?.textContent : null;
+
+    let text = `🏡 Mortgage Payment Breakdown (${total}/mo)\n` +
+      `• Loan: ${summary}\n` +
+      `• Principal & Interest: ${pi}\n` +
+      `• Property Taxes: ${tax}\n` +
+      `• Home Insurance: ${ins}\n`;
+    if (hoa && hoa !== '$0.00' && hoa !== '$0') text += `• HOA Fees: ${hoa}\n`;
+    if (pmi) text += `• PMI: ${pmi}\n`;
+    text += `\nCalculated on Mortgage Tools: https://mortgage.socialninjas.in`;
+
+    navigator.clipboard.writeText(text).then(() => {
+      showToast('Copied monthly payment breakdown!');
+    }).catch(() => {
+      showToast('Failed to copy');
+    });
+  }
+
+  function showToast(msg) {
+    const t = document.getElementById('toast');
+    if (!t) return;
+    t.textContent = msg;
+    t.classList.add('show');
+    setTimeout(() => t.classList.remove('show'), 2500);
+  }
 </script>
 
 </Base>

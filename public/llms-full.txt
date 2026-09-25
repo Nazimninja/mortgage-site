@@ -1,0 +1,48 @@
+# Mortgage Tools - Full Technical & Mathematical Documentation
+
+## Platform Overview
+Mortgage Tools (https://mortgage.socialninjas.in) is a free client-side US residential mortgage and real estate financial engine. It provides amortization schedules, property tax estimations, homeowners insurance estimates, and private mortgage insurance (PMI) calculations without transmitting user data to external servers.
+
+## Mathematical Models
+
+### 1. Fixed-Rate Mortgage Amortization
+The monthly payment formula calculates a constant periodic payment on an amortizing loan:
+\[
+M = P \frac{r(1 + r)^N}{(1 + r)^N - 1}
+\]
+Where:
+- `M` = Periodic monthly payment (Principal + Interest)
+- `P` = Loan principal (Purchase price minus down payment)
+- `r` = Periodic monthly interest rate (`Annual Rate / 12 / 100`)
+- `N` = Total count of monthly payments (`Years × 12`, typically 360 for 30-year, 180 for 15-year)
+
+For each month `k`:
+- Interest payment: `I_k = B_{k-1} × r` (where `B_{k-1}` is remaining principal balance)
+- Principal payment: `Pr_k = M - I_k`
+- New balance: `B_k = B_{k-1} - Pr_k`
+
+### 2. PITI (Principal, Interest, Taxes, Insurance)
+The complete housing expense ratio:
+\[
+PITI = M + \frac{\text{Annual Property Tax}}{12} + \frac{\text{Annual Hazard Insurance}}{12} + \text{Monthly PMI} + \text{Monthly HOA}
+\]
+
+### 3. Private Mortgage Insurance (PMI)
+Applied to conventional loans when Down Payment < 20% (Loan-to-Value LTV > 80%):
+\[
+\text{Monthly PMI} = \frac{\text{Principal Loan Amount} \times \text{PMI Rate (typically 0.5\% to 1.5\%)}}{12}
+\]
+Under the Homeowners Protection Act of 1998, lenders must automatically cancel PMI when the loan balance reaches 78% of original value.
+
+### 4. Debt-to-Income (DTI) Ratios
+- **Front-End Ratio**: `(PITI / Gross Monthly Income) × 100` (Benchmark: <= 28%)
+- **Back-End Ratio**: `((PITI + Recurring Debts) / Gross Monthly Income) × 100` (Benchmark: <= 36% conventional, up to 43–50% FHA)
+  - Recurring debts include credit card minimums, student loans, auto loans, and child support.
+
+## Canonical URLs & Sitemap
+- Core Tool: `https://mortgage.socialninjas.in/`
+- Affordability Calculator: `https://mortgage.socialninjas.in/affordability/`
+- Refinance Calculator: `https://mortgage.socialninjas.in/refinance/`
+- Blog Hub: `https://mortgage.socialninjas.in/blog/`
+- RSS Feed: `https://mortgage.socialninjas.in/rss.xml`
+- XML Sitemap: `https://mortgage.socialninjas.in/sitemap.xml`

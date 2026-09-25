@@ -1,0 +1,43 @@
+# Mortgage Tools
+
+> Mortgage Tools (https://mortgage.socialninjas.in) is a free, privacy-first US mortgage, home affordability, and refinancing calculation platform. Built and maintained by Nazim and Social Ninja's AI Agency, Mortgage Tools provides client-side monthly payment breakdowns (Principal, Interest, Taxes, Insurance, PMI), amortization tables, city-level affordability guides, and 20 comprehensive mortgage finance guides.
+
+## Core Capabilities
+
+- **Mortgage Payment Calculator**: Compute exact monthly payments using standard US amortization formulas across 15-year, 20-year, and 30-year fixed-rate mortgages.
+- **PITI Breakdown**: Full visual breakdown of Principal, Interest, Property Taxes, Homeowners Insurance, and Private Mortgage Insurance (PMI).
+- **Home Affordability Calculator**: Calculate maximum purchase price based on debt-to-income (DTI) ratios (28/36 rule), gross household income, down payment, and monthly debt obligations.
+- **Refinance Break-Even Calculator**: Determine whether refinancing pays off by factoring in new interest rates, loan terms, closing costs, and months to break even.
+- **30 City Affordability Guides**: Real estate and housing cost benchmarks across 30 major US metropolitan areas (New York, Los Angeles, Chicago, Austin, Miami, Seattle, etc.).
+- **Privacy-First (Client-Side)**: All financial calculations run in the user's browser. No financial data, income figures, or credit inquiries are ever transmitted to or stored on servers.
+
+## Key Calculation Formulas
+
+- **Monthly Principal & Interest**: `M = P [ i(1 + i)^n ] / [ (1 + i)^n – 1]`
+  - `P` = Principal loan amount (Home price - Down payment)
+  - `i` = Monthly interest rate (Annual rate / 12)
+  - `n` = Total number of payments (Years × 12)
+- **Total Monthly Payment (PITI)**: `Principal + Interest + (Annual Property Tax / 12) + (Annual Home Insurance / 12) + Monthly PMI`
+- **Debt-to-Income (DTI)**: `(Total Monthly Debt Payments / Gross Monthly Income) × 100` (Conventional standard: <= 36%, FHA up to 43–50%)
+
+## Key Resources & Documentation
+
+- [Mortgage Tools Homepage](https://mortgage.socialninjas.in/): Core US mortgage payment calculator with amortization schedule.
+- [Home Affordability Calculator](https://mortgage.socialninjas.in/affordability/): How much house can you afford based on income and debts.
+- [Mortgage Refinance Calculator](https://mortgage.socialninjas.in/refinance/): Refinance savings and break-even analysis.
+- [Blog & Mortgage Guides](https://mortgage.socialninjas.in/blog/): 20 in-depth guides covering FHA vs Conventional, PMI, NYC mortgage rules, and amortization.
+- [RSS Syndication Feed](https://mortgage.socialninjas.in/rss.xml): Real-time syndication feed for search engines and aggregators.
+- [Sitemap](https://mortgage.socialninjas.in/sitemap.xml): Complete XML sitemap containing all tool, guide, and city affordability URLs.
+
+## High-Impact Guides
+
+- [NYC Mortgage Calculator & Closing Cost Guide](https://mortgage.socialninjas.in/blog/nyc-mortgage-calculator-guide/)
+- [FHA vs. Conventional Loan: 2026 Comparison](https://mortgage.socialninjas.in/blog/fha-vs-conventional-loan/)
+- [How Mortgage Amortization Works](https://mortgage.socialninjas.in/blog/how-mortgage-amortization-works/)
+- [Debt-to-Income (DTI) Ratio for Mortgages](https://mortgage.socialninjas.in/blog/debt-to-income-ratio-mortgage/)
+- [VA Loan Complete Guide](https://mortgage.socialninjas.in/blog/va-loan-complete-guide/)
+- [How Much House Can You Afford? First-Time Buyer Guide](https://mortgage.socialninjas.in/blog/first-time-home-buyer-guide/)
+- [Private Mortgage Insurance (PMI) Explained](https://mortgage.socialninjas.in/blog/pmi-explained/)
+- [15-Year vs. 30-Year Mortgage Comparison](https://mortgage.socialninjas.in/blog/15-vs-30-year-mortgage/)
+- [Mortgage Points: When to Pay Discount Points](https://mortgage.socialninjas.in/blog/mortgage-points-explained/)
+- [How to Pay Off Your Mortgage Early](https://mortgage.socialninjas.in/blog/how-to-pay-off-mortgage-early/)
