@@ -1,5 +1,5 @@
 ---
-title: "How to Improve Your Credit Score for a Mortgage: Fast & Proven Methods"
+title: "How to Improve Your Credit Score for a Mortgage"
 description: "Raise your credit score 50–100+ points before applying for a mortgage. Exact steps, timelines, and the mistakes that silently destroy your score."
 date: "Jun 1, 2025"
 tag: "Credit"

@@ -1,5 +1,5 @@
 ---
-title: "NYC Mortgage Calculator & Home Buying Guide 2025: Co-ops, Condos, & Mansion Tax"
+title: "NYC Mortgage & Home Buying Guide: Co-ops, Condos, Taxes"
 description: "Everything you need to calculate mortgage payments and close on a home in New York City — co-op down payment requirements, the NY Mansion Tax, transfer taxes, and hidden closing costs."
 date: "Sep 15, 2025"
 tag: "Local Guide"

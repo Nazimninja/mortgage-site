@@ -1,5 +1,5 @@
 ---
-title: "Adjustable Rate Mortgage (ARM) Guide 2025: Risks, Benefits & When to Get One"
+title: "Adjustable-Rate Mortgage (ARM) Guide: Risks & Benefits"
 description: "ARM loans offer lower initial rates but carry payment risk. Here's how 5/1, 7/1, and 10/1 ARMs work, when they make sense, and how to protect yourself."
 date: "Jun 2, 2025"
 tag: "Strategy"

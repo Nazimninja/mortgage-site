@@ -1,5 +1,5 @@
 ---
-title: "Mortgage Amortization Explained: How Principal and Interest Work Over 30 Years"
+title: "Mortgage Amortization Explained: Principal vs Interest"
 description: "Understand how mortgage amortization works with real payment schedule examples, why front-loaded interest happens, and how extra principal payments slash tens of thousands in interest."
 date: "Sep 15, 2025"
 tag: "Calculators"

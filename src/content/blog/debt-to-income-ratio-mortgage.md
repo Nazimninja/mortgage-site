@@ -1,5 +1,5 @@
 ---
-title: "Debt-to-Income (DTI) Ratio for Mortgages: Limits, Formulas & How to Lower It"
+title: "Debt-to-Income Ratio for Mortgages: Limits & How to Lower It"
 description: "Everything you need to know about debt-to-income ratios — front-end vs back-end DTI limits for conventional, FHA, and VA loans, how to calculate yours, and tactics to qualify for a bigger home."
 date: "Sep 15, 2025"
 tag: "Affordability"

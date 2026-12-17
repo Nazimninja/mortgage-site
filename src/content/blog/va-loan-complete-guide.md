@@ -1,5 +1,5 @@
 ---
-title: "VA Loan Guide 2025: Eligibility, 0% Down Payment, Funding Fees & Rates"
+title: "VA Loan Guide: Eligibility, 0% Down, Funding Fees & Rates"
 description: "Everything veterans, active military, and surviving spouses need to know about VA mortgages — zero down payment rules, no private mortgage insurance, 2025 funding fees, and Certificate of Eligibility."
 date: "Sep 15, 2025"
 tag: "Loan Types"

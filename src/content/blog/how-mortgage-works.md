@@ -1,5 +1,5 @@
 ---
-title: "How a Mortgage Works: Complete Guide for First-Time Buyers 2025"
+title: "How a Mortgage Works: Guide for First-Time Buyers (2026)"
 description: "Everything you need to know about mortgages — how interest works, what PITI means, amortization, escrow, PMI, and what happens at closing."
 date: "Jun 18, 2025"
 tag: "Guide"

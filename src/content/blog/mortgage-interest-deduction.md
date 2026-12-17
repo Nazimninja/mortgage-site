@@ -1,5 +1,5 @@
 ---
-title: "Mortgage Interest Deduction 2025: Who Can Claim It and How Much You Save"
+title: "Mortgage Interest Deduction: Who Can Claim It and Savings"
 description: "The mortgage interest deduction can save thousands on your taxes — but the 2017 tax law changed who benefits. Here's exactly how it works in 2025."
 date: "Jun 9, 2025"
 tag: "Tax"

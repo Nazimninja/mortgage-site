@@ -1,5 +1,5 @@
 ---
-title: "Down Payment Strategies: How to Save for a House Faster in 2025"
+title: "Down Payment Strategies: Save for a House Faster"
 description: "How much down payment do you actually need? Down payment assistance programs, gift funds, 401k loans, and proven savings strategies to buy sooner."
 date: "Jun 8, 2025"
 tag: "Saving"

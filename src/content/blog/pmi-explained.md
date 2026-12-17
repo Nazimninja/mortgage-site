@@ -1,5 +1,5 @@
 ---
-title: "PMI Explained: What It Is, How Much It Costs, and How to Remove It"
+title: "PMI Explained: Cost and How to Remove It"
 description: "Private Mortgage Insurance explained simply. What triggers PMI, how much it costs by down payment, and the exact steps to remove it once you hit 20% equity."
 date: "Jun 12, 2025"
 tag: "PMI"

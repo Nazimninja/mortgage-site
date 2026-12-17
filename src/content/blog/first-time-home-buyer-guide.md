@@ -1,5 +1,5 @@
 ---
-title: "First-Time Home Buyer Guide 2025: Step-by-Step from Start to Close"
+title: "First-Time Home Buyer Guide: Step by Step to Closing"
 description: "The complete first-time home buyer roadmap — credit score, pre-approval, house hunting, making an offer, inspection, and closing. Everything in the right order."
 date: "Jun 11, 2025"
 tag: "Guide"

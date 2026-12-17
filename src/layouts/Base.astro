@@ -1,7 +1,10 @@
 ---
 import '../styles/global.css';
 interface Props { title: string; description: string; canonical?: string; page?: string; }
-const { title, description, canonical, page = '' } = Astro.props;
+const { title: rawTitle, description: rawDescription, canonical, page = '' } = Astro.props;
+// Keep titles <= 60 and descriptions <= 160 characters so Google shows them in full
+const title = rawTitle.length > 60 ? rawTitle.replace(/\s*[|–—-]\s*(Mortgage ?Calculator|Mortgage Tools|Social Ninja'?s)$/i, '') : rawTitle;
+const description = rawDescription.length > 160 ? rawDescription.slice(0, 157).replace(/[\s,;:–—-]+\S*$/, '') + '…' : rawDescription;
 const canonicalURL = canonical || new URL(Astro.url.pathname, Astro.site).toString();
 ---
 <!DOCTYPE html>

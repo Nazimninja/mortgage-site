@@ -28,7 +28,7 @@ const affordRatio = Math.round((medianPrice / medianIncome) * 10) / 10;
 
 const citySlug = Astro.params.city;
 const isNYC = citySlug === 'new-york-ny';
-const pageTitle = `${name} Mortgage Calculator & Home Affordability (2025) | Mortgage Calculator`;
+const pageTitle = [`${name} Mortgage & Affordability Calculator (2026)`, `${name} Mortgage & Affordability Calculator`, `${name} Mortgage Calculator`].find(t => t.length <= 60);
 const pageDesc = `Calculate your monthly mortgage payment in ${name}, ${state}. Free ${name} mortgage calculator with local property taxes (${(propertyTax * 100).toFixed(2)}%), required income ($${defaultRequiredIncome.toLocaleString()}/yr), and median home prices.`;
 const canonical = `https://mortgage.socialninjas.in/affordability/${citySlug}/`;
 

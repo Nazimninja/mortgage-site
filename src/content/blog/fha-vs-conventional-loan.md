@@ -1,5 +1,5 @@
 ---
-title: "FHA vs. Conventional Loan: Which Mortgage Is Right for You in 2025?"
+title: "FHA vs Conventional Loan: Which Is Right for You?"
 description: "A complete side-by-side comparison of FHA vs conventional mortgages — credit scores, down payments, mortgage insurance (PMI vs MIP), interest rates, and loan limits."
 date: "Sep 15, 2025"
 tag: "Loan Types"
