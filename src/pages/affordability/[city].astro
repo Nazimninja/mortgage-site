@@ -26,6 +26,32 @@ const defaultTotalMonthly = defaultMonthlyPI + defaultMonthlyTax + defaultMonthl
 const defaultRequiredIncome = Math.round((defaultTotalMonthly * 12) / 0.28);
 const affordRatio = Math.round((medianPrice / medianIncome) * 10) / 10;
 
+
+// ── City-specific analysis (all computed from this city's data) ──
+const pmt = (loan: number, rate: number) => { const r = rate / 12; return loan * (r * Math.pow(1 + r, 360)) / (Math.pow(1 + r, 360) - 1); };
+const money = (v: number) => '$' + Math.round(v).toLocaleString('en-US');
+const PMI_RATE = 0.005; // assumed 0.5%/yr of the loan while down payment is under 20%
+const downOptions = [0.035, 0.10, 0.20].map(pct => {
+  const loan = medianPrice * (1 - pct);
+  const pi = pmt(loan, defaultRate);
+  const pmi = pct < 0.2 ? (loan * PMI_RATE) / 12 : 0;
+  const total = pi + pmi + defaultMonthlyTax + defaultMonthlyInsurance;
+  return { pct, down: medianPrice * pct, pi, pmi, total, income: (total * 12) / 0.28 };
+});
+const rateOptions = [0.06, 0.068, 0.075].map(rate => ({ rate, pi: pmt(defaultLoanAmt, rate) }));
+const rateSwing = rateOptions[2].pi - rateOptions[0].pi;
+const rankOf = (vals: number[], v: number) => [...vals].sort((a, b) => b - a).indexOf(v) + 1;
+const totalCities = cities.length;
+const priceRank = rankOf(cities.map(c => c.medianPrice), medianPrice);
+const taxRank = rankOf(cities.map(c => c.propertyTax), propertyTax);
+const ratioRank = rankOf(cities.map(c => c.medianPrice / c.medianIncome), medianPrice / medianIncome);
+const avgPrice = cities.reduce((a, c) => a + c.medianPrice, 0) / totalCities;
+const priceVsAvg = (medianPrice - avgPrice) / avgPrice;
+const value5 = medianPrice * Math.pow(1 + appreciation / 100, 5);
+const balance5 = (() => { const r = defaultRate / 12, k = 60; return defaultLoanAmt * Math.pow(1 + r, k) - defaultMonthlyPI * (Math.pow(1 + r, k) - 1) / r; })();
+const equity5 = value5 - balance5;
+const yearlyTax = medianPrice * propertyTax;
+
 const citySlug = Astro.params.city;
 const isNYC = citySlug === 'new-york-ny';
 const pageTitle = [`${name} Mortgage & Affordability Calculator (2026)`, `${name} Mortgage & Affordability Calculator`, `${name} Mortgage Calculator`].find(t => t.length <= 60);
@@ -232,6 +258,47 @@ const affordColor = affordRatio <= 3 ? '#16a34a' : affordRatio <= 4 ? '#2563eb' 
         </div>
       ))}
     </div>
+  </div>
+
+  <!-- CITY ANALYSIS (unique per city) -->
+  <div style="margin-bottom:36px;">
+    <h2 style="font-size:24px;font-weight:800;color:#0f172a;margin-bottom:8px;">How much down payment do you need in {name}?</h2>
+    <p style="font-size:15px;color:#475569;line-height:1.7;margin:0 0 16px;">On a {money(medianPrice)} home in {name} at {(defaultRate * 100).toFixed(1)}%, here is how your down payment changes the monthly cost and the income lenders usually want (28% of gross income). Below 20% down we assume PMI of about 0.5% of the loan a year.</p>
+    <div style="overflow-x:auto;">
+      <table style="width:100%;border-collapse:collapse;font-size:14px;">
+        <thead><tr style="background:#f1f5f9;text-align:left;"><th style="padding:10px;">Down payment</th><th style="padding:10px;">Cash needed</th><th style="padding:10px;">PMI / mo</th><th style="padding:10px;">Total / mo</th><th style="padding:10px;">Income needed</th></tr></thead>
+        <tbody>
+          {downOptions.map(o => (
+            <tr style="border-bottom:1px solid #e2e8f0;"><td style="padding:10px;font-weight:700;">{(o.pct * 100).toFixed(o.pct < 0.1 ? 1 : 0)}%</td><td style="padding:10px;">{money(o.down)}</td><td style="padding:10px;">{o.pmi ? money(o.pmi) : '—'}</td><td style="padding:10px;font-weight:700;">{money(o.total)}</td><td style="padding:10px;">{money(o.income)}/yr</td></tr>
+          ))}
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div style="margin-bottom:36px;">
+    <h2 style="font-size:24px;font-weight:800;color:#0f172a;margin-bottom:8px;">How {name} compares with other US cities</h2>
+    <ul style="font-size:15px;color:#334155;line-height:1.9;padding-left:20px;margin:0;">
+      <li>Median home price ranks <strong>#{priceRank} of {totalCities}</strong> cities we track, {Math.abs(priceVsAvg * 100).toFixed(0)}% {priceVsAvg >= 0 ? 'above' : 'below'} the {money(avgPrice)} average.</li>
+      <li>Property tax rate ({(propertyTax * 100).toFixed(2)}%) ranks <strong>#{taxRank} of {totalCities}</strong> (highest first): about {money(yearlyTax)} a year on a median home.</li>
+      <li>Home price is {affordRatio}× the median household income ({money(medianIncome)}), ranking <strong>#{ratioRank} of {totalCities}</strong> for least affordable.</li>
+    </ul>
+  </div>
+
+  <div style="margin-bottom:36px;">
+    <h2 style="font-size:24px;font-weight:800;color:#0f172a;margin-bottom:8px;">What a rate change does to a {name} payment</h2>
+    <p style="font-size:15px;color:#475569;line-height:1.7;margin:0 0 12px;">Principal and interest on a {money(defaultLoanAmt)} loan (20% down):</p>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;">
+      {rateOptions.map(r => (
+        <div style="padding:16px;background:#f8fafc;border:1px solid #e2e8f0;border-radius:12px;text-align:center;"><div style="font-size:13px;color:#64748b;">{(r.rate * 100).toFixed(1)}% rate</div><div style="font-size:20px;font-weight:800;color:#0f172a;">{money(r.pi)}/mo</div></div>
+      ))}
+    </div>
+    <p style="font-size:14px;color:#475569;margin:12px 0 0;">A 1.5-point swing in rates moves the {name} payment by about <strong>{money(rateSwing)} a month</strong> ({money(rateSwing * 12)} a year).</p>
+  </div>
+
+  <div style="margin-bottom:36px;padding:20px;background:#f0f9ff;border:1px solid #bae6fd;border-radius:14px;">
+    <h2 style="font-size:20px;font-weight:800;color:#0f172a;margin:0 0 8px;">Estimated equity after 5 years in {name}</h2>
+    <p style="font-size:15px;color:#334155;line-height:1.7;margin:0;">If {name} prices keep rising {appreciation}% a year, a {money(medianPrice)} home would be worth about <strong>{money(value5)}</strong> in five years. With 20% down at {(defaultRate * 100).toFixed(1)}%, you would owe about {money(balance5)}, leaving roughly <strong>{money(equity5)}</strong> in equity. This is an estimate, not a forecast: prices can fall as well as rise.</p>
   </div>
 
   <!-- CTA -->
